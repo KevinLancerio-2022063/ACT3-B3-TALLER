@@ -8,3 +8,4 @@ export interface Producto {
   categoría: string;
   fechaCreación: Date;
 }
+
