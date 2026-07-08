@@ -5,11 +5,9 @@ import { Producto, Cliente } from '../models/index';
 // FUNCIÓN PRINCIPAL: Ejecuta todas las pruebas
 async function ejecutarPruebasBasicas() {
   // Crear una instancia del módulo de persistencia
-  const modulo = new ModuloPersistencia('./data');
+  const modulo = new ModuloPersistencia('./src/data');
 
-  console.log('='.repeat(60));
   console.log('PRUEBAS BÁSICAS - GUARDAR Y LEER');
-  console.log('='.repeat(60));
 
   // PRUEBA 1: Guardar un producto válido
 
@@ -31,6 +29,7 @@ async function ejecutarPruebasBasicas() {
   } else {
     console.log(`Error: ${resultado.error?.mensaje}`);
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 2: Guardar otro producto
 
@@ -52,6 +51,7 @@ async function ejecutarPruebasBasicas() {
   } else {
     console.log(`Error: ${resultado.error?.mensaje}`);
   }
+    console.log('-'.repeat(60));
 
   // PRUEBA 3: Leer todos los productos
 
@@ -69,6 +69,7 @@ async function ejecutarPruebasBasicas() {
       console.log(`  - ${p.nombre} ($${p.precio}) - Cantidad: ${p.cantidad}`);
     });
   }
+    console.log('-'.repeat(60));
 
   // PRUEBA 4: Guardar un cliente
 
@@ -90,6 +91,7 @@ async function ejecutarPruebasBasicas() {
   } else {
     console.log(`Error: ${resultado.error?.mensaje}`);
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 5: Leer todos los clientes
 
@@ -107,6 +109,7 @@ async function ejecutarPruebasBasicas() {
       console.log(`  - ${c.nombre} (${c.email}) - Activo: ${c.activo}`);
     });
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 6: Buscar producto por ID
 console.log('Prueba 6: Buscar producto por ID');
@@ -124,6 +127,8 @@ if (productoBuscado === null) {
   console.log(`Exito: Producto encontrado: ${productoBuscado.nombre}`);
 }
 
+console.log('-'.repeat(60));
+
 // PRUEBA 7: Buscar cliente por ID
 console.log('Prueba 7: Buscar cliente por ID');
 
@@ -139,6 +144,8 @@ if (clienteBuscado === null) {
   // Si no, es un Cliente válido
   console.log(`Exito: Cliente encontrado: ${clienteBuscado.nombre}`);
 }
+
+console.log('-'.repeat(60));
 
   // PRUEBA 8: Actualizar un producto (guardar con ID existente)
 
@@ -166,11 +173,12 @@ if (clienteBuscado === null) {
   } else {
     console.log(`Error: ${resultado.error?.mensaje}`);
   }
+  console.log('-'.repeat(60));
 
-  console.log('\n' + '='.repeat(60));
-  console.log('PRUEBAS BÁSICAS COMPLETADAS');
   console.log('='.repeat(60));
+  console.log('PRUEBAS BÁSICAS COMPLETADAS');
 }
+
 
 // Ejecutar las pruebas
 ejecutarPruebasBasicas().catch(error => {
