@@ -5,7 +5,7 @@ import { Producto, Cliente } from '../models/index';
 // FUNCIÓN PRINCIPAL: Ejecuta todas las pruebas de validación
 async function ejecutarPruebasValidacion() {
   // Crear una instancia del módulo de persistencia
-  const modulo = new ModuloPersistencia('./data');
+  const modulo = new ModuloPersistencia('./src/data');
 
   console.log('='.repeat(60));
   console.log('PRUEBAS DE VALIDACIÓN');
@@ -33,6 +33,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el producto');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 2: Producto con precio negativo (debe fallar)
 
@@ -56,6 +57,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el producto');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 3: Producto con cantidad negativa (debe fallar)
 
@@ -79,6 +81,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el producto');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 4: Producto sin categoría (debe fallar)
 
@@ -102,6 +105,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el producto');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 5: Cliente con email inválido (debe fallar)
 
@@ -125,6 +129,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el cliente');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 6: Cliente sin nombre (debe fallar)
 
@@ -148,10 +153,11 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el cliente');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 7: Cliente sin teléfono (debe fallar)
 
-  console.log('\n✅ Prueba 7: Validación - Cliente sin teléfono (DEBE FALLAR)');
+  console.log('Prueba 7: Validación - Cliente sin teléfono (DEBE FALLAR)');
   
   const clienteSinTelefono: Cliente = {
     id: 'CLI004',
@@ -171,6 +177,7 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el cliente');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 8: Cliente sin dirección (debe fallar)
 
@@ -194,10 +201,10 @@ async function ejecutarPruebasValidacion() {
   } else {
     console.log('Error: Debería haber rechazado el cliente');
   }
+  console.log('-'.repeat(60));
 
-  console.log('\n' + '='.repeat(60));
-  console.log('PRUEBAS DE VALIDACIÓN COMPLETADAS');
   console.log('='.repeat(60));
+  console.log('PRUEBAS DE VALIDACIÓN COMPLETADAS');
 }
 
 // Ejecutar las pruebas
