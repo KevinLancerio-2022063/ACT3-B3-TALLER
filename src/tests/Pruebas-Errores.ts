@@ -3,12 +3,12 @@ import { promises as fs } from 'fs';
 import * as path from 'path';
 
 async function ejecutarPruebasErrores() {
-  const directorioTest = './data-test';
+  const directorioTest = './src/data-test';
   const modulo = new ModuloPersistencia(directorioTest);
 
   console.log('='.repeat(60));
   console.log('PRUEBAS DE MANEJO DE ERRORES');
-  console.log('='.repeat(60));
+
 
   // PREPARACIÓN: Crear directorio de pruebas
   try {
@@ -30,6 +30,7 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log('Error: Debería haber retornado un error');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 2: JSON corrupto
   console.log('Prueba 2: Leer archivo con JSON CORRUPTO');
@@ -47,6 +48,7 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log('Error: Debería haber retornado un error JSON_INVALIDO');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 3: Archivo vacío
   console.log('Prueba 3: Leer archivo VACIO');
@@ -61,6 +63,7 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log('Error: Debería retornar array vacío');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 4: JSON válido pero array vacío
   console.log('Prueba 4: Leer archivo con JSON válido pero ARRAY VACIO');
@@ -75,9 +78,10 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log('Error: Debería retornar array vacío');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 5: Validación falla en guardar
-  console.log('\nPrueba 5: Guardar con VALIDACION FALLIDA');
+  console.log('Prueba 5: Guardar con VALIDACION FALLIDA');
   console.log('Esperado: Error VALIDACION_FALLIDA');
   
   await fs.writeFile(rutaCorrupta, '[]', 'utf-8');
@@ -99,6 +103,7 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log('Error: Debería haber retornado VALIDACION_FALLIDA');
   }
+  console.log('-'.repeat(60));
 
   // PRUEBA 6: Guardar exitosamente después de error
   console.log('Prueba 6: Recuperarse después de un error');
@@ -126,6 +131,7 @@ async function ejecutarPruebasErrores() {
   } else {
     console.log(`Error: No se pudo guardar el producto`);
   }
+  console.log('-'.repeat(60));
 
   // LIMPIEZA: Eliminar directorio de pruebas
   console.log('Prueba 7: LIMPIEZA - Eliminar archivos de prueba');
@@ -136,10 +142,10 @@ async function ejecutarPruebasErrores() {
   } catch (error) {
     console.log('Advertencia: No se pudieron eliminar todos los archivos de prueba');
   }
+  console.log('-'.repeat(60));
 
   console.log('\n' + '='.repeat(60));
   console.log('PRUEBAS DE ERRORES COMPLETADAS');
-  console.log('='.repeat(60));
 }
 
 ejecutarPruebasErrores().catch(error => {
