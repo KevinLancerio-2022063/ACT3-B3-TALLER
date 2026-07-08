@@ -10,7 +10,7 @@ class ModuloPersistencia {
   private rutaProductos: string; // Ruta donde se guardarán los productos
   private rutaClientes: string; // Ruta donde se guardarán los clientes
 
-  constructor(directorioData: string = './data') {
+  constructor(directorioData: string = './src/data') {
     // Construir las rutas completas para los archivos JSON
     this.rutaProductos = path.join(directorioData, 'productos.json');
     this.rutaClientes = path.join(directorioData, 'clientes.json');
